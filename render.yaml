@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: duoplay-games
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/stats
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crazy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0e1a" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DuoPlay — 20 Online 2-Player Games • Instant Invite Link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236842ff'/%3E%3Cstop offset='1' stop-color='%2383ffe7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='32' r='8' fill='%23fff'/%3E%3Ccircle cx='40' cy='32' r='8' fill='%230d0e1a'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ========== LOBBY VIEW (CrazyGames Sidebar + Poki Bento Grid) ========== -->
+  <div id="lobbyView" class="view portal-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand" id="logoLink">
+          <span class="brand-mark">
+            <span class="dot p1"></span>
+            <span class="dot p2"></span>
+          </span>
+          <span class="brand-text">Duo<span class="accent">Play</span></span>
+        </a>
+      </div>
+
+      <div class="topbar-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Search 20 two-player games..." autocomplete="off" />
+      </div>
+
+      <div class="topbar-actions">
+        <form id="quickJoinForm" class="quick-join" autocomplete="off">
+          <input id="quickJoinInput" type="text" maxlength="6" placeholder="Room code" aria-label="Room code" />
+          <button type="submit" class="btn btn-sm btn-accent">Join</button>
+        </form>
+
+        <div class="online-pill" title="Players connected right now">
+          <span class="pulse-dot"></span>
+          <span id="onlineCount">1</span> live
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn theme-btn" title="Switch CrazyGames Dark / Poki Mint theme" aria-label="Switch theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="nameChipBtn" class="name-chip" title="Change your nickname">
+          <span class="avatar-dot"></span>
+          <span id="headerPlayerName">Player</span>
+        </button>
+
+        <button id="lobbySoundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound"></button>
+      </div>
+    </header>
+
+    <div class="portal-body">
+      <!-- Fixed Left Sidebar Rail (CrazyGames Style) -->
+      <aside class="sidebar" id="sidebarNav" aria-label="Game categories">
+        <div class="sidebar-group" id="categoryTabs"></div>
+        <div class="sidebar-promo">
+          <div class="promo-badge">1-LINK MULTIPLAYER</div>
+          <p>Click any game to get an instant invite link for your friend anywhere!</p>
+        </div>
+      </aside>
+
+      <!-- Main Discovery Canvas -->
+      <main class="lobby-main">
+        <!-- Compact Animated Hero Strip -->
+        <section class="hero">
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <div class="hero-badge">🔥 20 Live Games • Free • Play From Anywhere</div>
+            <h1>Pick a game. <span class="gradient-text">Send one link.</span> Play together!</h1>
+            <div class="hero-steps">
+              <div class="step-pill"><span>1</span> Pick Game</div>
+              <div class="step-arrow">➜</div>
+              <div class="step-pill"><span>2</span> Share Invite Link</div>
+              <div class="step-arrow">➜</div>
+              <div class="step-pill"><span>3</span> Friend Opens &amp; Plays</div>
+            </div>
+          </div>
+          <div class="hero-floats" aria-hidden="true">
+            <span class="hf h1">🏎️</span>
+            <span class="hf h2">⚽</span>
+            <span class="hf h3">🎯</span>
+            <span class="hf h4">🏍️</span>
+            <span class="hf h5">♟️</span>
+          </div>
+        </section>
+
+        <!-- Section Title -->
+        <div class="section-head">
+          <h2 id="gridTitle">🔥 Featured &amp; Popular 2-Player Games</h2>
+          <span class="section-count" id="gridCount">20 games</span>
+        </div>
+
+        <!-- Bento Full-Bleed Rounded Tile Grid (Poki × CrazyGames) -->
+        <section class="game-grid" id="gameGrid"></section>
+
+        <footer class="lobby-footer">
+          <p><strong>DuoPlay</strong> — Instant online 2-player games inspired by your favorite web arcades. Switch games anytime inside the same room without sending a new link.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== ROOM VIEW (CrazyGames Theater Mode) ========== -->
+  <div id="roomView" class="view hidden">
+    <header class="room-header">
+      <div class="room-left">
+        <button id="leaveRoomBtn" class="btn btn-sm btn-ghost" title="Back to lobby">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Home</span>
+        </button>
+        <div class="room-game-title">
+          <span id="roomGameName">Tic Tac Toe</span>
+          <span id="roomCodeBadge" class="code-badge" title="Click to copy room code">------</span>
+        </div>
+      </div>
+
+      <div class="room-scoreboard">
+        <div class="player-pill p1" id="p1Card">
+          <span class="conn-dot"></span>
+          <span class="player-name" id="p1Name">Waiting...</span>
+          <span class="player-score" id="p1Score">0</span>
+        </div>
+        <span class="vs-label">VS</span>
+        <div class="player-pill p2" id="p2Card">
+          <span class="player-score" id="p2Score">0</span>
+          <span class="player-name" id="p2Name">Waiting...</span>
+          <span class="conn-dot"></span>
+        </div>
+      </div>
+
+      <div class="room-right">
+        <button id="headerCopyLinkBtn" class="btn btn-sm btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Invite</span>
+        </button>
+        <button id="switchGameBtn" class="btn btn-sm btn-ghost" title="Switch to another game with the same friend">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="hide-sm">Games</span>
+        </button>
+        <button id="fullscreenBtn" class="icon-btn hide-sm" title="Fullscreen theater mode" aria-label="Fullscreen">⛶</button>
+        <button id="roomRulesBtn" class="icon-btn" title="How to play" aria-label="How to play">?</button>
+        <button id="roomSoundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound"></button>
+        <button id="chatToggleBtn" class="icon-btn" title="Toggle chat" aria-label="Toggle chat">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="chatUnreadDot" class="unread-dot hidden"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="room-body">
+      <section class="arena-wrap">
+        <div class="arena-status" id="arenaStatus">Connecting...</div>
+
+        <!-- Theater Game Stage -->
+        <div class="game-stage" id="gameStage"></div>
+
+        <!-- Floating reactions & Confetti layer -->
+        <div class="reaction-layer" id="reactionLayer"></div>
+
+        <!-- Bottom Theater Utility Reaction Bar -->
+        <div class="quick-react-bar" id="quickReactBar">
+          <button data-emoji="🔥" title="Fire">🔥</button>
+          <button data-emoji="😂" title="Laugh">😂</button>
+          <button data-emoji="👏" title="Clap">👏</button>
+          <button data-emoji="😮" title="Wow">😮</button>
+          <button data-emoji="😎" title="Cool">😎</button>
+          <button data-emoji="⚡" title="Speed">⚡</button>
+          <button data-emoji="GG" class="text-react" title="Good Game">GG</button>
+          <button data-emoji="🏆" title="Trophy">🏆</button>
+        </div>
+
+        <!-- Waiting for Friend Overlay -->
+        <div id="waitingOverlay" class="overlay-card hidden">
+          <div class="wait-spinner"></div>
+          <div class="wait-tag">Invite Ready • Room <span id="waitRoomCode">------</span></div>
+          <h2>Waiting for your friend to join</h2>
+          <p id="waitGameSub">Share this link — clicking it drops your friend straight into <strong id="waitGameName">Game</strong>.</p>
+
+          <div class="invite-box">
+            <input id="inviteLinkInput" type="text" readonly />
+            <button id="copyInviteBtn" class="btn btn-primary">Copy Link</button>
+          </div>
+
+          <div class="share-row">
+            <button id="nativeShareBtn" class="btn btn-ghost btn-sm hidden">Share via...</button>
+            <a id="whatsappShareBtn" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener">WhatsApp</a>
+            <button id="openSecondTabBtn" class="btn btn-ghost btn-sm">Test in New Tab</button>
+          </div>
+
+          <p class="local-hint hidden" id="localHint">
+            💡 You're running on <code>localhost</code>. To play across the internet from anywhere, deploy this app (Render/Railway/Fly.io) or run <code>npx cloudflared tunnel --url http://localhost:3000</code>.
+          </p>
+        </div>
+
+        <!-- Match Finished Overlay -->
+        <div id="finishOverlay" class="overlay-card finish-card hidden">
+          <div class="trophy-burst" id="finishEmoji">🏆</div>
+          <h2 id="finishTitle">You Won!</h2>
+          <p id="finishSub">Great match! Play again or switch games.</p>
+          <div class="finish-actions">
+            <button id="rematchBtn" class="btn btn-primary">Rematch</button>
+            <button id="finishSwitchBtn" class="btn btn-ghost">Switch Game</button>
+          </div>
+          <p class="rematch-status" id="rematchStatus"></p>
+        </div>
+      </section>
+
+      <!-- Side Chat Drawer -->
+      <aside class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+          <span>💬 Room Chat</span>
+          <button id="chatCloseBtn" class="icon-btn sm" aria-label="Close chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <input id="chatInput" type="text" maxlength="180" placeholder="Say something..." />
+          <button type="submit" class="btn btn-sm btn-primary">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========== MODALS ========== -->
+  <div id="nameModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h3 id="nameModalTitle">Choose Your Nickname</h3>
+      <p id="nameModalSub">Your friend will see this name in the room.</p>
+      <form id="nameForm" autocomplete="off">
+        <input id="nameModalInput" type="text" maxlength="18" placeholder="Enter nickname..." required />
+        <div class="modal-actions">
+          <button type="button" id="nameModalCancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="nameModalSave" class="btn btn-primary">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="switchModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Switch Game</h3>
+          <p>Both players stay in this room and jump straight into the new game.</p>
+        </div>
+        <button id="switchModalClose" class="icon-btn sm">✕</button>
+      </div>
+      <div class="switch-grid" id="switchGrid"></div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="rulesTitle">How to Play</h3>
+        <button id="rulesClose" class="icon-btn sm">✕</button>
+      </div>
+      <p id="rulesBody" class="rules-text"></p>
+      <div class="rules-meta">
+        <span><strong>Controls:</strong> <span id="rulesControls"></span></span>
+        <span><strong>Duration:</strong> <span id="rulesDuration"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
