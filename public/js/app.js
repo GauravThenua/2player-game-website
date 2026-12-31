@@ -281,6 +281,7 @@ function enterRoom(code, slot, meta, gameState) {
   state.finishSoundPlayed = false;
 
   showView('room');
+  if (window.innerWidth <= 900) state.chatOpen = false;
   $('chatPanel').classList.toggle('collapsed', !state.chatOpen);
   renderChatMessages(meta.messages || []);
   applyRoomUpdate(meta, gameState, true);
